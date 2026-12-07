@@ -6,32 +6,33 @@
   <title>Dynamic Heating &amp; Cooling | HVAC in Tampa, FL</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --dark: #0F1B29;
+      --dark: #1A1412;
       --dark-soft: #182A3F;
-      --accent: #0284C7;
-      --accent-hover: #0369A1;
+      --accent: #C2410C;
+      --accent-hover: #a2360a;
       --tint: #F0F9FF;
-      --bg: #FAF9F6;
+      --bg: #F6F2EA;
       --surface: #FFFFFF;
       --ink: #0F172A;
       --muted: #475569;
       --line: #E5E7EB;
+      --radius: 16px;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
     h1, h2, h3, .brand {
-      font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Fraunces', Georgia, serif;
     }
     .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
 
@@ -87,15 +88,21 @@
       color: var(--dark);
       text-decoration: none;
     }
-    .brand::before {
-      content: 'DH';
+    .brand-logo {
+      max-height: 38px;
+      max-width: 140px;
+      width: auto;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+    .brand-mono {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       width: 34px;
       height: 34px;
       border-radius: 9px;
-      background: var(--dark);
+      background: var(--accent);
       color: #FFFFFF;
       font-size: 14px;
       font-weight: 800;
@@ -132,15 +139,43 @@
     .btn-outline { background: rgba(255,255,255,0.06); color: #FFFFFF; border-color: rgba(255,255,255,0.32); }
     .btn-outline:hover { border-color: #FFFFFF; background: rgba(255,255,255,0.12); }
 
-    /* Hero */
+    /* Hero — 4 Distinct Bespoke Styles */
     .hero-band {
       position: relative;
       background:
-        linear-gradient(125deg, rgba(11,17,32,0.92) 0%, rgba(15,23,42,0.84) 55%, rgba(11,17,32,0.90) 100%),
+        linear-gradient(125deg, rgba(11,17,32,0.90) 0%, rgba(15,23,42,0.80) 55%, rgba(11,17,32,0.92) 100%),
         url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
       color: #FFFFFF;
-      padding: 76px 0 84px;
+      padding: 78px 0 86px;
       overflow: hidden;
+    }
+    body[data-style="editorial"] .hero-band {
+      background:
+        linear-gradient(90deg, rgba(250,249,246,0.97) 0%, rgba(250,249,246,0.93) 58%, rgba(250,249,246,0.65) 100%),
+        url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1600&q=80') right center/cover no-repeat;
+      color: var(--ink);
+      border-bottom: 1px solid var(--line);
+    }
+    body[data-style="editorial"] .hero-sub { color: var(--muted); }
+    body[data-style="editorial"] .badge { background: #FFFFFF; color: var(--dark); border-color: var(--line); box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    body[data-style="editorial"] .btn-outline { color: var(--dark); border-color: var(--dark); background: rgba(255,255,255,0.7); }
+    body[data-style="editorial"] .trust-strip { border-top-color: var(--line); color: var(--muted); }
+    body[data-style="editorial"] .trust-strip strong { color: var(--ink); }
+    body[data-style="craftsman"] .hero-band {
+      background:
+        linear-gradient(180deg, rgba(28,25,23,0.86) 0%, rgba(28,25,23,0.92) 100%),
+        url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      border-bottom: 4px solid var(--accent);
+    }
+    body[data-style="craftsman"] .btn { border-radius: 999px; padding: 13px 26px; }
+    body[data-style="architectural"] .btn,
+    body[data-style="architectural"] .callback-card,
+    body[data-style="architectural"] .service-card { border-radius: 6px; }
+    body[data-style="dispatch"] .hero-band {
+      background:
+        linear-gradient(135deg, var(--dark) 0%, rgba(15,23,42,0.82) 60%, var(--accent) 160%),
+        url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      border-top: 3px solid var(--accent);
     }
     .hero-grid {
       display: grid;
@@ -395,7 +430,7 @@
     }
   </style>
 </head>
-<body>
+<body data-style="craftsman">
   
   <div class="preview-bar">
     <span><span class="preview-dot"></span>Custom preview built for <strong>Dynamic Heating &amp; Cooling</strong> (Tampa, FL)</span>
@@ -403,7 +438,7 @@
   </div>
   <header>
     <div class="wrap nav">
-      <a class="brand" href="#">Dynamic Heating &amp; Cooling</a>
+      <a class="brand" href="#"><span class="brand-mono">DH</span><span>Dynamic Heating &amp; Cooling</span></a>
       <div class="nav-right">
         <a class="nav-phone" href="tel:8135550194">(813) 555-0194</a>
         <a class="btn btn-accent" href="#quote-calc">Get Instant Estimate</a>
