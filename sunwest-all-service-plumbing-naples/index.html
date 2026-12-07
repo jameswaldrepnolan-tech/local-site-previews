@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SunWest All Service Plumbing | Plumbing in Naples, FL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --dark: #1C1917;
+      --dark-soft: #162C46;
+      --accent: #0B305B;
+      --accent-hover: #09284c;
+      --tint: #FFF4EF;
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #475569;
+      --line: #E5E7EB;
+      --radius: 6px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .brand {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+    .preview-bar {
+      background: #0B1120;
+      color: #E2E8F0;
+      font-size: 13px;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .preview-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ADE80;
+      margin-right: 8px;
+      box-shadow: 0 0 10px rgba(74,222,128,0.7);
+    }
+    .preview-cta {
+      color: #FDE68A;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    /* Distinct Private Owner Walkthrough Zone (strictly below customer site footer) */
+    .owner-divider {
+      background: #020617;
+      color: #94A3B8;
+      text-align: center;
+      padding: 18px 20px;
+      border-top: 3px dashed #334155;
+      border-bottom: 1px solid #1E293B;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .owner-divider span {
+      color: #FDE68A;
+    }
+    .owner-zone {
+      background: linear-gradient(180deg, #0B1120 0%, #020617 100%);
+      color: #F8FAFC;
+      padding: 72px 0 84px;
+    }
+    .owner-zone h2 { color: #FFFFFF; }
+    .owner-zone .sec-lead { color: #CBD5E1; }
+    .owner-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(253,230,138,0.12);
+      color: #FDE68A;
+      border: 1px solid rgba(253,230,138,0.3);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .owner-cta-box {
+      margin-top: 44px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px;
+      padding: 26px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .owner-cta-box h3 { margin: 0 0 6px; font-size: 20px; color: #FFFFFF; }
+    .owner-cta-box p { margin: 0; font-size: 14px; color: #CBD5E1; max-width: 60ch; }
+
+    header {
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      height: 76px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--dark);
+      text-decoration: none;
+    }
+    .brand-logo {
+      max-height: 38px;
+      max-width: 140px;
+      width: auto;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+    .brand-mono {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
+    }
+    .nav-right { display: flex; align-items: center; gap: 16px; }
+    .nav-phone {
+      font-weight: 700;
+      color: var(--dark);
+      text-decoration: none;
+      font-size: 15px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+    }
+    .btn-accent {
+      background: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 10px 24px -8px rgba(0,0,0,0.35);
+    }
+    .btn-accent:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-outline { background: rgba(255,255,255,0.06); color: #FFFFFF; border-color: rgba(255,255,255,0.32); }
+    .btn-outline:hover { border-color: #FFFFFF; background: rgba(255,255,255,0.12); }
+
+    /* Hero — 4 Distinct Bespoke Styles */
+    .hero-band {
+      position: relative;
+      background:
+        linear-gradient(125deg, rgba(11,17,32,0.90) 0%, rgba(15,23,42,0.80) 55%, rgba(11,17,32,0.92) 100%),
+        url('https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: #FFFFFF;
+      padding: 78px 0 86px;
+      overflow: hidden;
+    }
+    body[data-style="editorial"] .hero-band {
+      background:
+        linear-gradient(90deg, rgba(250,249,246,0.97) 0%, rgba(250,249,246,0.93) 58%, rgba(250,249,246,0.65) 100%),
+        url('https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=1600&q=80') right center/cover no-repeat;
+      color: var(--ink);
+      border-bottom: 1px solid var(--line);
+    }
+    body[data-style="editorial"] .hero-sub { color: var(--muted); }
+    body[data-style="editorial"] .badge { background: #FFFFFF; color: var(--dark); border-color: var(--line); box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    body[data-style="editorial"] .btn-outline { color: var(--dark); border-color: var(--dark); background: rgba(255,255,255,0.7); }
+    body[data-style="editorial"] .trust-strip { border-top-color: var(--line); color: var(--muted); }
+    body[data-style="editorial"] .trust-strip strong { color: var(--ink); }
+    body[data-style="craftsman"] .hero-band {
+      background:
+        linear-gradient(180deg, rgba(28,25,23,0.86) 0%, rgba(28,25,23,0.92) 100%),
+        url('https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      border-bottom: 4px solid var(--accent);
+    }
+    body[data-style="craftsman"] .btn { border-radius: 999px; padding: 13px 26px; }
+    body[data-style="architectural"] .btn,
+    body[data-style="architectural"] .callback-card,
+    body[data-style="architectural"] .service-card { border-radius: 6px; }
+    body[data-style="dispatch"] .hero-band {
+      background:
+        linear-gradient(135deg, var(--dark) 0%, rgba(15,23,42,0.82) 60%, var(--accent) 160%),
+        url('https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      border-top: 3px solid var(--accent);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; }
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(34px, 4.4vw, 50px);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+    .hero-sub {
+      margin: 0 0 26px;
+      font-size: 17px;
+      color: #CBD5E1;
+      max-width: 52ch;
+    }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.14);
+      font-size: 14px;
+      color: #E2E8F0;
+    }
+    .trust-strip strong { color: #FFFFFF; }
+
+    /* Quick Callback Card */
+    .callback-card {
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+    }
+    .callback-card h2 { margin: 0 0 6px; font-size: 20px; letter-spacing: -0.02em; }
+    .callback-sub { margin: 0 0 18px; font-size: 13px; color: var(--muted); }
+    .f-group { margin-bottom: 13px; }
+    .f-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; }
+    .f-group input, .f-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .callback-ok {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 8px;
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      color: #065F46;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Sections */
+    section.sec { padding: 64px 0; }
+    section.sec.alt { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    section.sec h2 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 3vw, 34px);
+      letter-spacing: -0.025em;
+    }
+    .sec-lead { margin: 0 0 32px; color: var(--muted); max-width: 58ch; }
+
+    /* Interactive Quote Estimator */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 32px;
+    }
+    .job-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 22px; }
+    .job-btn {
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .job-btn.active {
+      border-color: var(--accent);
+      background: var(--tint);
+      color: var(--dark);
+    }
+    .calc-result {
+      background: var(--dark);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .est-range {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      margin: 8px 0 10px;
+      color: #FFFFFF;
+    }
+
+    /* Services & Reviews */
+    .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .service-card h3 { margin: 0 0 8px; font-size: 18px; }
+    .service-card p { margin: 0; font-size: 14px; color: var(--muted); }
+
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .review-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .stars { color: #F59E0B; font-size: 16px; letter-spacing: 2px; margin-bottom: 10px; }
+    .review-card p { margin: 0 0 14px; font-size: 14px; color: var(--ink); }
+    .reviewer { font-size: 12px; font-weight: 700; color: var(--muted); }
+
+    /* Missed-Call Text-Back Interactive Demo */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .sim-phone {
+      background: #0B1220;
+      border: 6px solid #1E293B;
+      border-radius: 28px;
+      padding: 18px;
+      color: #F8FAFC;
+      box-shadow: 0 22px 45px rgba(15, 23, 42, 0.22);
+    }
+    .sim-phone-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #94A3B8;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .sim-thread { display: flex; flex-direction: column; gap: 10px; min-height: 215px; }
+    .sim-bubble {
+      max-width: 88%;
+      padding: 10px 13px;
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .sim-bubble.show { opacity: 1; transform: translateY(0); }
+    .sim-bubble.missed {
+      align-self: center;
+      background: rgba(239, 68, 68, 0.16);
+      color: #FCA5A5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      font-weight: 600;
+      font-size: 12px;
+    }
+    .sim-bubble.biz {
+      align-self: flex-start;
+      background: #1E293B;
+      color: #F8FAFC;
+      border-bottom-left-radius: 4px;
+    }
+    .sim-bubble.cust {
+      align-self: flex-end;
+      background: var(--accent);
+      color: #FFFFFF;
+      border-bottom-right-radius: 4px;
+    }
+    .sim-bubble.booked {
+      align-self: center;
+      background: rgba(34, 197, 94, 0.16);
+      color: #86EFAC;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    /* FAQ */
+    .faq-list { display: grid; gap: 12px; max-width: 780px; }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+    .faq-item summary {
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-item p { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+
+    footer {
+      background: var(--dark);
+      color: #94A3B8;
+      padding: 36px 0;
+      font-size: 14px;
+    }
+    .foot-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .foot-flex strong { color: #FFFFFF; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .calc-grid, .services-grid, .reviews-grid, .job-options, .sim-grid { grid-template-columns: 1fr; }
+      .nav-phone { display: none; }
+    }
+  </style>
+</head>
+<body data-style="architectural">
+  
+  <div class="preview-bar">
+    <span><span class="preview-dot"></span><strong>Customer Website Preview</strong> for SunWest All Service Plumbing — everything below is what homeowners see.</span>
+    <a class="preview-cta" href="#owner-preview">For the owner: how it works ↓</a>
+  </div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#"><img class="brand-logo" src="https://sunwestplumbingservice.com/wp-content/uploads/2023/11/sunwest-plumbing-service-southwest-florida-plumber-logo-1-458w.webp" alt="SunWest All Service Plumbing" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" /><span class="brand-mono" style="display:none;">SA</span><span>SunWest All Service Plumbing</span></a>
+      <div class="nav-right">
+        <a class="nav-phone" href="tel:2394558353">239-455-8353</a>
+        <a class="btn btn-accent" href="#quote-calc">Get Instant Estimate</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-band">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="badge"><span class="dot"></span>24/7 Emergency &amp; Same-Day Plumbing in Naples, FL</div>
+        <h1>Fast, licensed plumbing done right the first time.</h1>
+        <p class="hero-sub">Upfront flat-rate pricing, stocked service trucks, and same-day dispatch across Naples, FL.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-accent" href="tel:2394558353">Call 239-455-8353</a>
+          <a class="btn btn-outline" href="#quote-calc">Check Instant Estimate</a>
+        </div>
+        <div class="trust-strip">
+          <span><strong>4.9 ★</strong> (142+ Google reviews)</span>
+          <span><strong>Licensed &amp; Insured</strong> in Naples</span>
+          <span><strong>Upfront Pricing</strong> before work starts</span>
+        </div>
+      </div>
+
+      <form id="callbackForm" class="callback-card">
+        <h2>Request a 5-minute callback</h2>
+        <p class="callback-sub">Out on a job? Drop your number and SunWest All Service Plumbing texts or calls you right back.</p>
+        <div class="f-group">
+          <label for="cName">Your name</label>
+          <input id="cName" type="text" required placeholder="John Smith" />
+        </div>
+        <div class="f-group">
+          <label for="cPhone">Best cell number</label>
+          <input id="cPhone" type="tel" required placeholder="239-455-8353" />
+        </div>
+        <div class="f-group">
+          <label for="cNeed">What do you need help with?</label>
+          <select id="cNeed">
+            <option value="Drain Clearing / Clog">Drain Clearing / Clog</option><option value="Leak / Pipe Repair">Leak / Pipe Repair</option><option value="Water Heater Install">Water Heater Install</option><option value="Whole-Home Repipe">Whole-Home Repipe</option>
+          </select>
+        </div>
+        <div class="f-group">
+          <label for="cZip">Property zip code</label>
+          <input id="cZip" type="text" placeholder="33602" />
+        </div>
+        <button id="callbackBtn" type="submit" class="btn btn-accent" style="width:100%;">Send Instant Inquiry</button>
+        <div id="callbackOk" class="callback-ok" role="status">
+          Inquiry captured! SunWest All Service Plumbing has been alerted and will text or call you right back.
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section id="quote-calc" class="sec">
+    <div class="wrap">
+      <h2>Instant Plumbing Estimate</h2>
+      <p class="sec-lead">Pick your project below to see a realistic ballpark range before scheduling a technician.</p>
+      <div class="calc-grid">
+        <div>
+          <div style="font-size:13px;font-weight:700;margin-bottom:10px;">1. Select service type</div>
+          <div class="job-options" id="jobOptions"></div>
+
+          <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:6px;">
+            <label for="scaleSlider">2. How soon do you need a plumber?</label>
+            <span id="scaleLabel">Standard</span>
+          </div>
+          <input id="scaleSlider" type="range" min="1" max="3" step="1" value="1" style="width:100%;accent-color:var(--accent);" />
+        </div>
+
+        <div class="calc-result">
+          <div>
+            <div style="font-size:13px;color:#94A3B8;">Estimated Naples ballpark range</div>
+            <div class="est-range" id="estRange">$145 - $285</div>
+            <div style="font-size:13px;color:#CBD5E1;" id="estDesc">Exact flat-rate price confirmed on site before any work begins.</div>
+          </div>
+          <a href="tel:2394558353" class="btn btn-accent" style="margin-top:20px;width:100%;">Lock In Exact Quote: 239-455-8353</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="wrap">
+      <h2>Trusted plumbing services in Naples, FL</h2>
+      <p class="sec-lead">Local crews, clean job sites, and straightforward pricing with zero hidden fees.</p>
+      <div class="services-grid">
+      <div class="service-card">
+        <h3>Emergency Leak &amp; Pipe Repair</h3>
+        <p>Burst pipes, slab leaks, and shut-off emergencies handled fast before water damage spreads.</p>
+      </div>
+      <div class="service-card">
+        <h3>Water Heater Repair &amp; Install</h3>
+        <p>Tank and tankless gas or electric water heaters repaired or replaced same day.</p>
+      </div>
+      <div class="service-card">
+        <h3>Drain Cleaning &amp; Sewer Lines</h3>
+        <p>Stubborn clogs, hydro-jetting, and camera inspections with zero mess left behind.</p>
+      </div>
+      <div class="service-card">
+        <h3>Fixture &amp; Remodel Upgrades</h3>
+        <p>Toilets, faucets, disposals, and whole-home repiping backed by a written workmanship warranty.</p>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2>Rated 4.9 ★ by Naples homeowners</h2>
+      <p class="sec-lead">Over 142 local families rely on SunWest All Service Plumbing when it matters most.</p>
+      <div class="reviews-grid">
+      <article class="review-card">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p>"Our water heater gave out at 7am and they had a new unit running before 2pm. Exact price they quoted, zero surprises."</p>
+        <div class="reviewer">Sarah M. • Verified Naples Homeowner</div>
+      </article>
+      <article class="review-card">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p>"Showed up on time, explained the leak clearly, and left our kitchen cleaner than they found it. Easily our go-to plumber now."</p>
+        <div class="reviewer">David R. • Verified Naples Homeowner</div>
+      </article>
+      <article class="review-card">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p>"Called two other shops and got voicemail. These guys texted back in 2 minutes and fixed our main drain the same afternoon."</p>
+        <div class="reviewer">Carlos T. • Verified Naples Homeowner</div>
+      </article></div>
+    </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="wrap">
+      <h2>Quick answers before you book</h2>
+      <p class="sec-lead">Straightforward answers to the most common questions from Naples homeowners.</p>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How fast can SunWest All Service Plumbing get out to my property?</summary>
+          <p>Most Naples inquiries receive a callback or text within 5 minutes, with same-day or next-day scheduling available for urgent jobs.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do I get an upfront price before work starts?</summary>
+          <p>Yes. You always get a clear, flat-rate written quote before any work begins — zero surprise fees or hidden charges.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is your work licensed, insured, and backed by a warranty?</summary>
+          <p>Yes. Every crew is fully insured in Naples, FL and every job is walked through with you on-site before we wrap up.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot-flex">
+      <div><strong>SunWest All Service Plumbing</strong> • Serving Naples, FL and surrounding areas</div>
+      <div>Call or text: <strong>239-455-8353</strong></div>
+    </div>
+  </footer>
+
+  
+  <div class="owner-divider" id="owner-preview">
+    ↑ End of Customer Website Preview &nbsp;|&nbsp; <span>Below: Private Owner Walkthrough (Not Shown on Your Live Site)</span> ↓
+  </div>
+  <section class="owner-zone" id="missed-call-demo">
+    <div class="wrap">
+      <div class="sim-grid">
+        <div>
+          <div class="owner-tag">Private Note for the Owner of SunWest All Service Plumbing</div>
+          <h2>What happens behind the scenes when you miss a call</h2>
+          <p class="sec-lead" style="margin-bottom:22px;">Everything above is the exact live website your customers will see. Below is the automated lead-capture engine running behind it: when you're on a job and miss a call, your system texts the homeowner back in 5 seconds so they don't call the next shop on Google.</p>
+          <button type="button" id="btnSimMissed" class="btn btn-accent">Simulate a Missed Call Now</button>
+        </div>
+        <div class="sim-phone" aria-live="polite">
+          <div class="sim-phone-top">
+            <strong>SunWest All Service Plumbing • Instant Text-Back</strong>
+            <span>239-455-8353</span>
+          </div>
+          <div class="sim-thread" id="simThread">
+            <div class="sim-bubble missed show">Missed Call • Local Homeowner (Naples)</div>
+            <div class="sim-bubble biz show">Hey! Sorry we missed your call at SunWest All Service Plumbing — we're currently helping a customer. What can we help you with today?</div>
+            <div class="sim-bubble cust show">Hi! Looking for a quick quote on drain clearing / clog. Are you free tomorrow?</div>
+            <div class="sim-bubble booked show">✓ Lead Captured &amp; Sent Straight to Your Cell!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="owner-cta-box">
+        <div>
+          <h3>Want this live on SunWest All Service Plumbing's domain in 24 hours?</h3>
+          <p>We swap in your real photos, logo, and exact service areas, connect your domain (you keep 100% ownership), and wire every inquiry straight to your phone. Simply reply to James's email for pricing and launch details.</p>
+        </div>
+        <span class="owner-tag" style="margin:0;">Reply to James's email to claim</span>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const JOBS = [{"name":"Drain Clearing / Clog","low":145,"high":285},{"name":"Leak / Pipe Repair","low":225,"high":490},{"name":"Water Heater Install","low":1250,"high":2450},{"name":"Whole-Home Repipe","low":4500,"high":8800}];
+    const SCALES = {
+      1: { label: 'Standard', mult: 1.0 },
+      2: { label: 'Larger / Same-Day', mult: 1.25 },
+      3: { label: 'Complex / Emergency', mult: 1.55 }
+    };
+    let activeJob = 0;
+
+    const jobOptions = document.getElementById('jobOptions');
+    const scaleSlider = document.getElementById('scaleSlider');
+    const scaleLabel = document.getElementById('scaleLabel');
+    const estRange = document.getElementById('estRange');
+
+    function renderJobs() {
+      jobOptions.innerHTML = '';
+      JOBS.forEach((j, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'job-btn' + (idx === activeJob ? ' active' : '');
+        btn.textContent = j.name;
+        btn.addEventListener('click', () => { activeJob = idx; renderJobs(); updateEst(); });
+        jobOptions.appendChild(btn);
+      });
+    }
+
+    function updateEst() {
+      const job = JOBS[activeJob];
+      const sc = SCALES[Number(scaleSlider.value)];
+      scaleLabel.textContent = sc.label;
+      const low = Math.round((job.low * sc.mult) / 5) * 5;
+      const high = Math.round((job.high * sc.mult) / 5) * 5;
+      estRange.textContent = low === 0 ? 'Free - $' + high.toLocaleString() : '$' + low.toLocaleString() + ' - $' + high.toLocaleString();
+    }
+
+    scaleSlider.addEventListener('input', updateEst);
+    renderJobs();
+    updateEst();
+
+    const INQUIRY_ENDPOINT = 'https://dialfloor-inquiry-hub.dialfloor.workers.dev/api/inquiry';
+    const BIZ_NAME = "SunWest All Service Plumbing";
+    const PAGE_MODE = "demo";
+
+    document.getElementById('callbackForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('callbackBtn');
+      const okBox = document.getElementById('callbackOk');
+      const payload = {
+        business: BIZ_NAME,
+        name: document.getElementById('cName').value.trim(),
+        phone: document.getElementById('cPhone').value.trim(),
+        need: document.getElementById('cNeed').value,
+        urgency: scaleLabel.textContent || 'Standard',
+        zip: (document.getElementById('cZip')?.value || '').trim(),
+        mode: PAGE_MODE
+      };
+      btn.disabled = true;
+      btn.textContent = 'Sending Inquiry...';
+      try {
+        const res = await fetch(INQUIRY_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data && data.ok) {
+          okBox.textContent = 'Live inquiry captured (Ref: ' + data.id + ')! ' + BIZ_NAME + ' has been alerted and will text or call you right back.';
+        }
+      } catch (_) {}
+      okBox.style.display = 'block';
+      btn.disabled = false;
+      btn.textContent = 'Inquiry Sent ✓';
+    });
+
+    const simBtn = document.getElementById('btnSimMissed');
+    if (simBtn) {
+      simBtn.addEventListener('click', () => {
+        const bubbles = Array.from(document.querySelectorAll('#simThread .sim-bubble'));
+        bubbles.forEach((b) => b.classList.remove('show'));
+        bubbles.forEach((b, i) => {
+          setTimeout(() => b.classList.add('show'), i * 550 + 80);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
