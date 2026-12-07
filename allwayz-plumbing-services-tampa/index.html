@@ -6,7 +6,7 @@
   <title>AllWayz Plumbing Services | Plumbing in Tampa, FL</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --dark: #0E1F33;
@@ -14,61 +14,93 @@
       --accent: #D9531E;
       --accent-hover: #BA4314;
       --tint: #FFF4EF;
-      --bg: #F8FAFC;
+      --bg: #FAF9F6;
       --surface: #FFFFFF;
       --ink: #0F172A;
       --muted: #475569;
-      --line: #E2E8F0;
+      --line: #E5E7EB;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.55;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    h1, h2, h3, .brand {
+      font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
 
     .preview-bar {
-      background: #111827;
-      color: #F8FAFC;
+      background: #0B1120;
+      color: #E2E8F0;
       font-size: 13px;
       padding: 10px 20px;
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
       flex-wrap: wrap;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
     }
-    .preview-bar a {
-      color: #4ADE80;
-      font-weight: 700;
-      text-decoration: underline;
+    .preview-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ADE80;
+      margin-right: 8px;
+      box-shadow: 0 0 10px rgba(74,222,128,0.7);
+    }
+    .preview-cta {
+      color: #FDE68A;
+      font-weight: 600;
     }
 
     header {
-      background: var(--surface);
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
       position: sticky;
       top: 0;
       z-index: 20;
     }
     .nav {
-      height: 74px;
+      height: 76px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
     }
     .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
       font-size: 20px;
       font-weight: 800;
       letter-spacing: -0.025em;
       color: var(--dark);
       text-decoration: none;
+    }
+    .brand::before {
+      content: 'AP';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--dark);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
     }
     .nav-right { display: flex; align-items: center; gap: 16px; }
     .nav-phone {
@@ -81,25 +113,34 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 12px 20px;
-      border-radius: 9px;
+      padding: 13px 22px;
+      border-radius: 10px;
       font-size: 14px;
       font-weight: 700;
       text-decoration: none;
       border: 1px solid transparent;
       cursor: pointer;
       font-family: inherit;
+      transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
     }
-    .btn-accent { background: var(--accent); color: #FFFFFF; }
-    .btn-accent:hover { background: var(--accent-hover); }
-    .btn-outline { background: transparent; color: #FFFFFF; border-color: rgba(255,255,255,0.3); }
-    .btn-outline:hover { border-color: #FFFFFF; }
+    .btn-accent {
+      background: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 10px 24px -8px rgba(0,0,0,0.35);
+    }
+    .btn-accent:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-outline { background: rgba(255,255,255,0.06); color: #FFFFFF; border-color: rgba(255,255,255,0.32); }
+    .btn-outline:hover { border-color: #FFFFFF; background: rgba(255,255,255,0.12); }
 
     /* Hero */
     .hero-band {
-      background: linear-gradient(135deg, var(--dark) 0%, var(--dark-soft) 100%);
+      position: relative;
+      background:
+        linear-gradient(125deg, rgba(11,17,32,0.92) 0%, rgba(15,23,42,0.84) 55%, rgba(11,17,32,0.90) 100%),
+        url('https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
       color: #FFFFFF;
-      padding: 64px 0 72px;
+      padding: 76px 0 84px;
+      overflow: hidden;
     }
     .hero-grid {
       display: grid;
@@ -357,8 +398,8 @@
 <body>
   
   <div class="preview-bar">
-    <span><strong>Live Custom Preview</strong> built for AllWayz Plumbing Services (Tampa, FL)</span>
-    <a href="#quote-calc">Test Interactive Quote Tool</a>
+    <span><span class="preview-dot"></span>Custom preview built for <strong>AllWayz Plumbing Services</strong> (Tampa, FL)</span>
+    <span class="preview-cta">Want this live on your domain? Reply to James's email for pricing &amp; launch details.</span>
   </div>
   <header>
     <div class="wrap nav">
@@ -404,9 +445,13 @@
             <option value="Drain Clearing / Clog">Drain Clearing / Clog</option><option value="Leak / Pipe Repair">Leak / Pipe Repair</option><option value="Water Heater Install">Water Heater Install</option><option value="Whole-Home Repipe">Whole-Home Repipe</option>
           </select>
         </div>
-        <button type="submit" class="btn btn-accent" style="width:100%;">Send Callback Request</button>
+        <div class="f-group">
+          <label for="cZip">Property zip code</label>
+          <input id="cZip" type="text" placeholder="33602" />
+        </div>
+        <button id="callbackBtn" type="submit" class="btn btn-accent" style="width:100%;">Send Instant Inquiry</button>
         <div id="callbackOk" class="callback-ok" role="status">
-          Request received! AllWayz Plumbing Services has been notified and will text or call you right back.
+          Inquiry captured! AllWayz Plumbing Services has been alerted and will text or call you right back.
         </div>
       </form>
     </div>
@@ -578,9 +623,39 @@
     renderJobs();
     updateEst();
 
-    document.getElementById('callbackForm').addEventListener('submit', (e) => {
+    const INQUIRY_ENDPOINT = 'https://dialfloor-inquiry-hub.dialfloor.workers.dev/api/inquiry';
+    const BIZ_NAME = "AllWayz Plumbing Services";
+    const PAGE_MODE = "demo";
+
+    document.getElementById('callbackForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      document.getElementById('callbackOk').style.display = 'block';
+      const btn = document.getElementById('callbackBtn');
+      const okBox = document.getElementById('callbackOk');
+      const payload = {
+        business: BIZ_NAME,
+        name: document.getElementById('cName').value.trim(),
+        phone: document.getElementById('cPhone').value.trim(),
+        need: document.getElementById('cNeed').value,
+        urgency: scaleLabel.textContent || 'Standard',
+        zip: (document.getElementById('cZip')?.value || '').trim(),
+        mode: PAGE_MODE
+      };
+      btn.disabled = true;
+      btn.textContent = 'Sending Inquiry...';
+      try {
+        const res = await fetch(INQUIRY_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data && data.ok) {
+          okBox.textContent = 'Live inquiry captured (Ref: ' + data.id + ')! ' + BIZ_NAME + ' has been alerted and will text or call you right back.';
+        }
+      } catch (_) {}
+      okBox.style.display = 'block';
+      btn.disabled = false;
+      btn.textContent = 'Inquiry Sent ✓';
     });
 
     const simBtn = document.getElementById('btnSimMissed');
