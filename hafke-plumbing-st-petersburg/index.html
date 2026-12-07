@@ -60,7 +60,59 @@
     .preview-cta {
       color: #FDE68A;
       font-weight: 600;
+      text-decoration: underline;
     }
+
+    /* Distinct Private Owner Walkthrough Zone (strictly below customer site footer) */
+    .owner-divider {
+      background: #020617;
+      color: #94A3B8;
+      text-align: center;
+      padding: 18px 20px;
+      border-top: 3px dashed #334155;
+      border-bottom: 1px solid #1E293B;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .owner-divider span {
+      color: #FDE68A;
+    }
+    .owner-zone {
+      background: linear-gradient(180deg, #0B1120 0%, #020617 100%);
+      color: #F8FAFC;
+      padding: 72px 0 84px;
+    }
+    .owner-zone h2 { color: #FFFFFF; }
+    .owner-zone .sec-lead { color: #CBD5E1; }
+    .owner-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(253,230,138,0.12);
+      color: #FDE68A;
+      border: 1px solid rgba(253,230,138,0.3);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .owner-cta-box {
+      margin-top: 44px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px;
+      padding: 26px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .owner-cta-box h3 { margin: 0 0 6px; font-size: 20px; color: #FFFFFF; }
+    .owner-cta-box p { margin: 0; font-size: 14px; color: #CBD5E1; max-width: 60ch; }
 
     header {
       background: rgba(255,255,255,0.92);
@@ -433,8 +485,8 @@
 <body data-style="architectural">
   
   <div class="preview-bar">
-    <span><span class="preview-dot"></span>Custom preview built for <strong>Hafke Plumbing</strong> (St. Petersburg, FL)</span>
-    <span class="preview-cta">Want this live on your domain? Reply to James's email for pricing &amp; launch details.</span>
+    <span><span class="preview-dot"></span><strong>Customer Website Preview</strong> for Hafke Plumbing — everything below is what homeowners see.</span>
+    <a class="preview-cta" href="#owner-preview">For the owner: how it works ↓</a>
   </div>
   <header>
     <div class="wrap nav">
@@ -567,31 +619,7 @@
     </div>
   </section>
 
-  
-  <section class="sec alt" id="missed-call-demo">
-    <div class="wrap sim-grid">
-      <div>
-        <div class="badge" style="background:var(--tint);color:var(--accent);border-color:transparent;">Interactive Preview for Hafke Plumbing</div>
-        <h2>See how missed calls turn into booked jobs in 5 seconds</h2>
-        <p class="sec-lead" style="margin-bottom:20px;">When you are on a job and cannot pick up, most homeowners hang up and call the next company on Google. Tap below to see how your instant text-back catches the lead automatically.</p>
-        <button type="button" id="btnSimMissed" class="btn btn-accent">Simulate a Missed Call Now</button>
-      </div>
-      <div class="sim-phone" aria-live="polite">
-        <div class="sim-phone-top">
-          <strong>Hafke Plumbing • Instant Text-Back</strong>
-          <span>(727) 442-8000</span>
-        </div>
-        <div class="sim-thread" id="simThread">
-          <div class="sim-bubble missed show">Missed Call • Local Homeowner (St. Petersburg)</div>
-          <div class="sim-bubble biz show">Hey! Sorry we missed your call at Hafke Plumbing — we're currently helping a customer. What can we help you with today?</div>
-          <div class="sim-bubble cust show">Hi! Looking for a quick quote on drain clearing / clog. Are you free tomorrow?</div>
-          <div class="sim-bubble booked show">✓ Lead Captured &amp; Sent Straight to Your Cell!</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec">
+  <section class="sec alt">
     <div class="wrap">
       <h2>Quick answers before you book</h2>
       <p class="sec-lead">Straightforward answers to the most common questions from St. Petersburg homeowners.</p>
@@ -618,6 +646,43 @@
       <div>Call or text: <strong>(727) 442-8000</strong></div>
     </div>
   </footer>
+
+  
+  <div class="owner-divider" id="owner-preview">
+    ↑ End of Customer Website Preview &nbsp;|&nbsp; <span>Below: Private Owner Walkthrough (Not Shown on Your Live Site)</span> ↓
+  </div>
+  <section class="owner-zone" id="missed-call-demo">
+    <div class="wrap">
+      <div class="sim-grid">
+        <div>
+          <div class="owner-tag">Private Note for the Owner of Hafke Plumbing</div>
+          <h2>What happens behind the scenes when you miss a call</h2>
+          <p class="sec-lead" style="margin-bottom:22px;">Everything above is the exact live website your customers will see. Below is the automated lead-capture engine running behind it: when you're on a job and miss a call, your system texts the homeowner back in 5 seconds so they don't call the next shop on Google.</p>
+          <button type="button" id="btnSimMissed" class="btn btn-accent">Simulate a Missed Call Now</button>
+        </div>
+        <div class="sim-phone" aria-live="polite">
+          <div class="sim-phone-top">
+            <strong>Hafke Plumbing • Instant Text-Back</strong>
+            <span>(727) 442-8000</span>
+          </div>
+          <div class="sim-thread" id="simThread">
+            <div class="sim-bubble missed show">Missed Call • Local Homeowner (St. Petersburg)</div>
+            <div class="sim-bubble biz show">Hey! Sorry we missed your call at Hafke Plumbing — we're currently helping a customer. What can we help you with today?</div>
+            <div class="sim-bubble cust show">Hi! Looking for a quick quote on drain clearing / clog. Are you free tomorrow?</div>
+            <div class="sim-bubble booked show">✓ Lead Captured &amp; Sent Straight to Your Cell!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="owner-cta-box">
+        <div>
+          <h3>Want this live on Hafke Plumbing's domain in 24 hours?</h3>
+          <p>We swap in your real photos, logo, and exact service areas, connect your domain (you keep 100% ownership), and wire every inquiry straight to your phone. Simply reply to James's email for pricing and launch details.</p>
+        </div>
+        <span class="owner-tag" style="margin:0;">Reply to James's email to claim</span>
+      </div>
+    </div>
+  </section>
 
   <script>
     const JOBS = [{"name":"Drain Clearing / Clog","low":145,"high":285},{"name":"Leak / Pipe Repair","low":225,"high":490},{"name":"Water Heater Install","low":1250,"high":2450},{"name":"Whole-Home Repipe","low":4500,"high":8800}];
