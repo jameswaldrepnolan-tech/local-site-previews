@@ -1,1 +1,437 @@
-﻿<!doctype html><html><head><meta charset='utf-8'><title>Local Business Website Previews</title></head><body style='font-family:sans-serif;padding:40px'><h2>Custom Website Previews</h2><p>Select your custom preview link from your email.</p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local Business Website Previews (44 Live Builds)</title>
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --line:#334155; --ink:#f8fafc; --muted:#94a3b8; --accent:#22c55e; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); padding:44px 20px 72px; }
+    .wrap { max-width:1120px; margin:0 auto; }
+    header { margin-bottom:28px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:16px; }
+    h1 { margin:0 0 6px; font-size:clamp(28px,4vw,40px); letter-spacing:-0.02em; }
+    .sub { margin:0; color:var(--muted); font-size:15px; }
+    .cta { background:var(--accent); color:#052e16; font-weight:700; text-decoration:none; padding:10px 18px; border-radius:10px; font-size:14px; }
+    .controls { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:24px; }
+    input[type="search"] { flex:1; min-width:240px; padding:12px 16px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--ink); font-size:15px; }
+    .filters { display:flex; flex-wrap:wrap; gap:8px; }
+    .filter { background:var(--card); color:var(--muted); border:1px solid var(--line); padding:8px 14px; border-radius:999px; font-size:13px; font-weight:600; cursor:pointer; }
+    .filter.active { background:#f8fafc; color:#0f172a; border-color:#f8fafc; }
+    .count { color:var(--muted); font-size:13px; margin-bottom:14px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
+    .card { display:flex; flex-direction:column; gap:10px; text-decoration:none; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; transition:border-color 0.15s, transform 0.15s; }
+    .card:hover { border-color:var(--accent); transform:translateY(-2px); }
+    .card-top { display:flex; justify-content:space-between; align-items:center; font-size:12px; }
+    .pill { background:rgba(34,197,94,0.14); color:#86efac; padding:3px 9px; border-radius:999px; font-weight:700; }
+    .city { color:var(--muted); }
+    .card h3 { margin:0; font-size:17px; line-height:1.3; }
+    .open { margin-top:auto; font-size:13px; font-weight:700; color:#86efac; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Local Business Website Previews</h1>
+        <p class="sub">44 live mobile-first builds across plumbing, HVAC, roofing, electrical, and home services.</p>
+      </div>
+      <a class="cta" href="mailto:jameswaldrepnolan@gmail.com?subject=Custom%20Local%20Website%20Preview">Request Your Site Preview</a>
+    </header>
+
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search by business name, city, or trade..." aria-label="Search previews" />
+      <div class="filters">
+        <button class="filter active" data-filter="all">All (44)</button><button class="filter" data-filter="electrical">Electrical (2)</button><button class="filter" data-filter="exterior cleaning">Exterior Cleaning (1)</button><button class="filter" data-filter="hvac">HVAC (12)</button><button class="filter" data-filter="plumbing">Plumbing (24)</button><button class="filter" data-filter="roofing">Roofing (5)</button>
+      </div>
+    </div>
+
+    <div class="count" id="count">Showing 44 of 44 previews</div>
+
+    <div class="grid" id="grid">
+      <a class="card" href="./3-j-s-plumbing-service-clearwater/" data-name="3 j&#x27;s plumbing service" data-city="clearwater" data-trade="plumbing">
+        <div class="card-top">
+          <span class="pill">Plumbing</span>
+          <span class="city">Clearwater</span>
+        </div>
+        <h3>3 J&#x27;s Plumbing Service</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./able-plumbing-clearwater/" data-name="able plumbing" data-city="clearwater" data-trade="plumbing">
+        <div class="card-top">
+          <span class="pill">Plumbing</span>
+          <span class="city">Clearwater</span>
+        </div>
+        <h3>Able Plumbing</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./air-conditioning-done-right-tampa/" data-name="air conditioning done right" data-city="tampa" data-trade="hvac">
+        <div class="card-top">
+          <span class="pill">HVAC</span>
+          <span class="city">Tampa</span>
+        </div>
+        <h3>Air Conditioning Done Right</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./allens-plumbing-honolulu/" data-name="allens plumbing" data-city="honolulu" data-trade="plumbing">
+        <div class="card-top">
+          <span class="pill">Plumbing</span>
+          <span class="city">Honolulu</span>
+        </div>
+        <h3>Allens Plumbing</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./allwayz-plumbing-services-tampa/" data-name="allwayz plumbing services" data-city="tampa" data-trade="plumbing">
+        <div class="card-top">
+          <span class="pill">Plumbing</span>
+          <span class="city">Tampa</span>
+        </div>
+        <h3>AllWayz Plumbing Services</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./alpha-24-cooling-heating-clearwater/" data-name="alpha 24 cooling &amp; heating" data-city="clearwater" data-trade="hvac">
+        <div class="card-top">
+          <span class="pill">HVAC</span>
+          <span class="city">Clearwater</span>
+        </div>
+        <h3>Alpha 24 Cooling &amp; Heating</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./anthony-gennaro-plumbing-orlando/" data-name="anthony gennaro plumbing" data-city="orlando" data-trade="plumbing">
+        <div class="card-top">
+          <span class="pill">Plumbing</span>
+          <span class="city">Orlando</span>
+        </div>
+        <h3>Anthony Gennaro Plumbing</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./aqua-pro-plumbing-miami/" data-name="aqua pro plumbing" data-city="miami" data-trade="plumbing">
+        <div class="card-top">
+          <span class="pill">Plumbing</span>
+          <span class="city">Miami</span>
+        </div>
+        <h3>Aqua Pro Plumbing</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./arctic-cool-solutions-tampa/" data-name="arctic cool solutions" data-city="tampa" data-trade="hvac">
+        <div class="card-top">
+          <span class="pill">HVAC</span>
+          <span class="city">Tampa</span>
+        </div>
+        <h3>Arctic Cool Solutions</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./aveco-electrical-lakeland/" data-name="aveco electrical" data-city="lakeland" data-trade="electrical">
+        <div class="card-top">
+          <span class="pill">Electrical</span>
+          <span class="city">Lakeland</span>
+        </div>
+        <h3>Aveco Electrical</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./bay-plumbing-co-miami/" data-name="bay plumbing co." data-city="miami" data-trade="plumbing">
+        <div class="card-top">
+          <span class="pill">Plumbing</span>
+          <span class="city">Miami</span>
+        </div>
+        <h3>Bay Plumbing Co.</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./bc-plumbing-swfl-naples/" data-name="bc plumbing swfl" data-city="naples" data-trade="plumbing">
+        <div class="card-top">
+          <span class="pill">Plumbing</span>
+          <span class="city">Naples</span>
+        </div>
+        <h3>BC Plumbing SWFL</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./coastline-roofing-bradenton/" data-name="coastline roofing" data-city="bradenton" data-trade="roofing">
+        <div class="card-top">
+          <span class="pill">Roofing</span>
+          <span class="city">Bradenton</span>
+        </div>
+        <h3>Coastline Roofing</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./daniel-s-plumbing-service-sarasota/" data-name="daniel&#x27;s plumbing service" data-city="sarasota" data-trade="plumbing">
+        <div class="card-top">
+          <span class="pill">Plumbing</span>
+          <span class="city">Sarasota</span>
+        </div>
+        <h3>Daniel&#x27;s Plumbing Service</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./denny-s-plumbing-services-clearwater/" data-name="denny&#x27;s plumbing services" data-city="clearwater" data-trade="plumbing">
+        <div class="card-top">
+          <span class="pill">Plumbing</span>
+          <span class="city">Clearwater</span>
+        </div>
+        <h3>Denny&#x27;s Plumbing Services</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./don-s-plumbing-st-petersburg/" data-name="don&#x27;s plumbing" data-city="st. petersburg" data-trade="plumbing">
+        <div class="card-top">
+          <span class="pill">Plumbing</span>
+          <span class="city">St. Petersburg</span>
+        </div>
+        <h3>Don&#x27;s Plumbing</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./duraverde-roofing-orlando/" data-name="duraverde roofing" data-city="orlando" data-trade="roofing">
+        <div class="card-top">
+          <span class="pill">Roofing</span>
+          <span class="city">Orlando</span>
+        </div>
+        <h3>DuraVerde Roofing</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./dynamic-heating-cooling-tampa/" data-name="dynamic heating &amp; cooling" data-city="tampa" data-trade="hvac">
+        <div class="card-top">
+          <span class="pill">HVAC</span>
+          <span class="city">Tampa</span>
+        </div>
+        <h3>Dynamic Heating &amp; Cooling</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./epic-air-conditioning-fort-myers/" data-name="epic air conditioning" data-city="fort myers" data-trade="hvac">
+        <div class="card-top">
+          <span class="pill">HVAC</span>
+          <span class="city">Fort Myers</span>
+        </div>
+        <h3>Epic Air Conditioning</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./hafke-plumbing-st-petersburg/" data-name="hafke plumbing" data-city="st. petersburg" data-trade="plumbing">
+        <div class="card-top">
+          <span class="pill">Plumbing</span>
+          <span class="city">St. Petersburg</span>
+        </div>
+        <h3>Hafke Plumbing</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./harvath-roofing-bradenton/" data-name="harvath roofing" data-city="bradenton" data-trade="roofing">
+        <div class="card-top">
+          <span class="pill">Roofing</span>
+          <span class="city">Bradenton</span>
+        </div>
+        <h3>Harvath Roofing</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./heavenly-plumbing-st-petersburg/" data-name="heavenly plumbing" data-city="st. petersburg" data-trade="plumbing">
+        <div class="card-top">
+          <span class="pill">Plumbing</span>
+          <span class="city">St. Petersburg</span>
+        </div>
+        <h3>Heavenly Plumbing</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./home-team-plumbing-st-petersburg/" data-name="home team plumbing" data-city="st. petersburg" data-trade="plumbing">
+        <div class="card-top">
+          <span class="pill">Plumbing</span>
+          <span class="city">St. Petersburg</span>
+        </div>
+        <h3>Home Team Plumbing</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./house-of-air-conditioning-sarasota/" data-name="house of air conditioning" data-city="sarasota" data-trade="hvac">
+        <div class="card-top">
+          <span class="pill">HVAC</span>
+          <span class="city">Sarasota</span>
+        </div>
+        <h3>House of Air Conditioning</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./johnson-sons-plumbing-sarasota/" data-name="johnson &amp; sons plumbing" data-city="sarasota" data-trade="plumbing">
+        <div class="card-top">
+          <span class="pill">Plumbing</span>
+          <span class="city">Sarasota</span>
+        </div>
+        <h3>Johnson &amp; Sons Plumbing</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./main-plumbing-services-miami/" data-name="main plumbing services" data-city="miami" data-trade="plumbing">
+        <div class="card-top">
+          <span class="pill">Plumbing</span>
+          <span class="city">Miami</span>
+        </div>
+        <h3>Main Plumbing Services</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./mcgrath-plumbing-naples/" data-name="mcgrath plumbing" data-city="naples" data-trade="plumbing">
+        <div class="card-top">
+          <span class="pill">Plumbing</span>
+          <span class="city">Naples</span>
+        </div>
+        <h3>McGrath Plumbing</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./mechanical-one-orlando/" data-name="mechanical one" data-city="orlando" data-trade="hvac">
+        <div class="card-top">
+          <span class="pill">HVAC</span>
+          <span class="city">Orlando</span>
+        </div>
+        <h3>Mechanical One</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./miami-dade-plumbing-miami/" data-name="miami dade plumbing" data-city="miami" data-trade="plumbing">
+        <div class="card-top">
+          <span class="pill">Plumbing</span>
+          <span class="city">Miami</span>
+        </div>
+        <h3>Miami Dade Plumbing</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./naples-plumbing-naples/" data-name="naples plumbing" data-city="naples" data-trade="plumbing">
+        <div class="card-top">
+          <span class="pill">Plumbing</span>
+          <span class="city">Naples</span>
+        </div>
+        <h3>Naples Plumbing</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./parkeraire-fort-myers/" data-name="parkeraire" data-city="fort myers" data-trade="hvac">
+        <div class="card-top">
+          <span class="pill">HVAC</span>
+          <span class="city">Fort Myers</span>
+        </div>
+        <h3>ParkerAire</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./plumber-941-sarasota/" data-name="plumber 941" data-city="sarasota" data-trade="plumbing">
+        <div class="card-top">
+          <span class="pill">Plumbing</span>
+          <span class="city">Sarasota</span>
+        </div>
+        <h3>Plumber 941</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./plumbing-by-paul-st-petersburg/" data-name="plumbing by paul" data-city="st. petersburg" data-trade="plumbing">
+        <div class="card-top">
+          <span class="pill">Plumbing</span>
+          <span class="city">St. Petersburg</span>
+        </div>
+        <h3>Plumbing By Paul</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./premier-plumbers-sarasota/" data-name="premier plumbers" data-city="sarasota" data-trade="plumbing">
+        <div class="card-top">
+          <span class="pill">Plumbing</span>
+          <span class="city">Sarasota</span>
+        </div>
+        <h3>Premier Plumbers</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./pro-plumbers-fl-clearwater/" data-name="pro plumbers fl" data-city="clearwater" data-trade="plumbing">
+        <div class="card-top">
+          <span class="pill">Plumbing</span>
+          <span class="city">Clearwater</span>
+        </div>
+        <h3>Pro Plumbers FL</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./puddles-pressure-cleaning-bradenton/" data-name="puddles pressure cleaning" data-city="bradenton" data-trade="exterior cleaning">
+        <div class="card-top">
+          <span class="pill">Exterior Cleaning</span>
+          <span class="city">Bradenton</span>
+        </div>
+        <h3>Puddles Pressure Cleaning</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./spectrum-air-conditioning-clearwater/" data-name="spectrum air conditioning" data-city="clearwater" data-trade="hvac">
+        <div class="card-top">
+          <span class="pill">HVAC</span>
+          <span class="city">Clearwater</span>
+        </div>
+        <h3>Spectrum Air Conditioning</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./sunwest-all-service-plumbing-naples/" data-name="sunwest all service plumbing" data-city="naples" data-trade="plumbing">
+        <div class="card-top">
+          <span class="pill">Plumbing</span>
+          <span class="city">Naples</span>
+        </div>
+        <h3>SunWest All Service Plumbing</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./the-ac-guy-of-tampa-bay-tampa/" data-name="the ac guy of tampa bay" data-city="tampa" data-trade="hvac">
+        <div class="card-top">
+          <span class="pill">HVAC</span>
+          <span class="city">Tampa</span>
+        </div>
+        <h3>The AC Guy of Tampa Bay</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./trevino-electric-inc-st-petersburg/" data-name="trevino electric, inc." data-city="st. petersburg" data-trade="electrical">
+        <div class="card-top">
+          <span class="pill">Electrical</span>
+          <span class="city">St. Petersburg</span>
+        </div>
+        <h3>Trevino Electric, Inc.</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./tri-r-mechanical-sarasota/" data-name="tri" data-city="sarasota" data-trade="hvac">
+        <div class="card-top">
+          <span class="pill">HVAC</span>
+          <span class="city">Sarasota</span>
+        </div>
+        <h3>Tri</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./veteran-air-sarasota/" data-name="veteran air" data-city="sarasota" data-trade="hvac">
+        <div class="card-top">
+          <span class="pill">HVAC</span>
+          <span class="city">Sarasota</span>
+        </div>
+        <h3>Veteran Air</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./weller-roofing-bradenton/" data-name="weller roofing" data-city="bradenton" data-trade="roofing">
+        <div class="card-top">
+          <span class="pill">Roofing</span>
+          <span class="city">Bradenton</span>
+        </div>
+        <h3>Weller Roofing</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+      <a class="card" href="./white-peterman-roofing-bradenton/" data-name="white" data-city="bradenton" data-trade="roofing">
+        <div class="card-top">
+          <span class="pill">Roofing</span>
+          <span class="city">Bradenton</span>
+        </div>
+        <h3>White</h3>
+        <div class="open">Open Live Preview &rarr;</div>
+      </a>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var q = document.getElementById('q');
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+      var buttons = Array.prototype.slice.call(document.querySelectorAll('.filter'));
+      var countEl = document.getElementById('count');
+      var activeTrade = 'all';
+      function render() {
+        var term = (q.value || '').trim().toLowerCase();
+        var shown = 0;
+        cards.forEach(function (c) {
+          var okTrade = activeTrade === 'all' || c.dataset.trade === activeTrade;
+          var okTerm = !term || c.dataset.name.indexOf(term) !== -1 || c.dataset.city.indexOf(term) !== -1 || c.dataset.trade.indexOf(term) !== -1;
+          var vis = okTrade && okTerm;
+          c.style.display = vis ? '' : 'none';
+          if (vis) shown++;
+        });
+        countEl.textContent = 'Showing ' + shown + ' of ' + cards.length + ' previews';
+      }
+      q.addEventListener('input', render);
+      buttons.forEach(function (b) {
+        b.addEventListener('click', function () {
+          buttons.forEach(function (x) { x.classList.remove('active'); });
+          b.classList.add('active');
+          activeTrade = b.dataset.filter;
+          render();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
